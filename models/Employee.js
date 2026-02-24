@@ -1,0 +1,54 @@
+const mongoose = require("mongoose");
+
+const employeeSchema = new mongoose.Schema({
+  fullName: {
+    type: String,
+    required: true,
+  },
+
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+  },
+
+  phone: {
+    type: String,
+    required: true,
+  },
+
+  department: {
+    type: String,
+    required: true,
+    enum: ["HR", "IT", "Finance", "Marketing", "Sales"],
+  },
+
+  designation: {
+    type: String,
+    required: true,
+  },
+
+  salary: {
+    type: Number,
+    required: true,
+    min: 0,
+  },
+
+  dateOfJoining: {
+    type: Date,
+    required: true,
+  },
+
+  employmentType: {
+    type: String,
+    enum: ["Full-time", "Part-time", "Contract"],
+    required: true,
+  },
+
+  status: {
+    type: String,
+    default: "Active",
+  },
+});
+
+module.exports = mongoose.model("Employee", employeeSchema);
